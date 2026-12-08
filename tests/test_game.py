@@ -13,12 +13,13 @@ and screenshots are collected while it runs.
 
 from pathlib import Path
 import json
+import os
 import sys
 
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-GAME = (ROOT / "dist" / "index.html").as_uri()
+GAME = os.environ.get("ORBIT_GAME_URL") or (ROOT / "dist" / "index.html").as_uri()
 OUT = ROOT / ".tmp"
 OUT.mkdir(exist_ok=True)
 

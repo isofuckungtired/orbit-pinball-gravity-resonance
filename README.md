@@ -4,6 +4,10 @@ Orbit Pinball: Gravity Resonance — a single-button neon arcade game. A launche
 
 Built with vanilla HTML, CSS, JavaScript, Canvas 2D, and the Web Audio API. No images, fonts, audio files, or runtime dependencies.
 
+## Live demo
+
+https://isofuckungtired.github.io/orbit-pinball-gravity-resonance/
+
 ## Play
 
 Open the built single-file game:
@@ -78,3 +82,14 @@ python tests/test_game.py
 ```
 
 The test opens `dist/index.html` in headless Chromium, starts a run, fires a deterministic shot, triggers a Perfect Catch and Overdrive, forces a game over, restarts, and asserts the score and state reset. It captures console errors, page errors, and screenshots in `.tmp/`.
+
+Point it at a deployed page instead:
+
+```bash
+$env:ORBIT_GAME_URL="https://isofuckungtired.github.io/orbit-pinball-gravity-resonance/"
+python tests/test_game.py
+```
+
+## Deploy
+
+Pushing to `main` runs `.github/workflows/deploy-pages.yml`, which installs dependencies, builds the single-file game, and publishes `dist/` to GitHub Pages.
