@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .tmp/
+.vercel/
 __pycache__/
 *.pyc
 SKILL_*.md

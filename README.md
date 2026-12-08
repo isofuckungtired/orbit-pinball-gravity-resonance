@@ -93,3 +93,5 @@ python tests/test_game.py
 ## Deploy
 
 Pushing to `main` runs `.github/workflows/deploy-pages.yml`, which installs dependencies, builds the single-file game, and publishes `dist/` to GitHub Pages.
+
+For Vercel, import the repository with the included `vercel.json`. It runs `npm ci`, builds with `npm run build`, and serves `dist/` as the output directory.
