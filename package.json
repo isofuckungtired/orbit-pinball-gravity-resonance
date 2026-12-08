@@ -1,0 +1,14 @@
+{
+  "name": "orbit-pinball-gravity-resonance",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A one-button neon arcade game built with vanilla Canvas and Web Audio.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "python tests/test_game.py"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

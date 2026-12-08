@@ -1,0 +1,90 @@
+{
+  "world": {
+    "playRadius": 392,
+    "coreRadius": 30,
+    "coreBounce": 46
+  },
+  "rings": [
+    { "radius": 320, "speed": 0.32, "dir": 1, "count": 3, "score": 1.0 },
+    { "radius": 224, "speed": 0.46, "dir": -1, "count": 3, "score": 1.6 },
+    { "radius": 138, "speed": 0.6, "dir": 1, "count": 2, "score": 2.4 }
+  ],
+  "nodes": {
+    "radius": 12,
+    "hitPad": 5,
+    "respawn": 1.4,
+    "aimAngle": 0.3,
+    "pulseSpeed": 2.2
+  },
+  "hazards": {
+    "radius": 11,
+    "hitPad": 6,
+    "baseCount": 2,
+    "maxCount": 4,
+    "speed": 0.24,
+    "spawnEveryLevel": 2
+  },
+  "launcher": {
+    "orbitRadius": 392,
+    "orbitSpeed": 0.85,
+    "colorTime": 1.45,
+    "dockCooldown": 0.34,
+    "minCooldown": 0.08,
+    "comboCooldown": 0.02
+  },
+  "ball": {
+    "radius": 8,
+    "speed": 1180,
+    "turnRate": 18,
+    "returnDuration": 0.62,
+    "overdriveRadius": 21,
+    "overdriveSpeed": 900,
+    "overdriveReturnDuration": 0.7
+  },
+  "catch": {
+    "start": 0.44,
+    "perfect": 0.72,
+    "grace": 0.9
+  },
+  "scoring": {
+    "base": 100,
+    "comboStep": 0.12,
+    "overdrive": 2,
+    "perfectBonus": 250,
+    "hazardBonus": 150
+  },
+  "feedback": {
+    "hitstop": 0.038,
+    "shakeHit": 0.34,
+    "shakeCombo": 0.02,
+    "shakeMax": 1.1,
+    "shakeDecay": 3.4,
+    "flashDamage": 0.55,
+    "flashHit": 0.18,
+    "particlesHit": 18,
+    "particlesMax": 240,
+    "trailMax": 28
+  },
+  "difficulty": {
+    "clearPerLevel": 7,
+    "speedPerLevel": 0.1,
+    "maxLevel": 12
+  },
+  "colors": {
+    "void": "#05060f",
+    "deep": "#090d23",
+    "indigo": "#141b3f",
+    "line": "#2a3566",
+    "text": "#eaf1ff",
+    "muted": "#7c88b8",
+    "hazard": "#ff3f5f",
+    "hazardDark": "#7a0f2a",
+    "gold": "#fff3c4",
+    "white": "#ffffff"
+  },
+  "nodeColors": [
+    { "name": "青", "hex": "#5ef2ff", "shape": "circle" },
+    { "name": "洋紅", "hex": "#ff62d3", "shape": "diamond" },
+    { "name": "琥珀", "hex": "#ffc35c", "shape": "triangle" }
+  ]
+}

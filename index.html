@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#05060f">
+  <title>星軌彈珠台：重力共振</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-root">
+    <canvas id="game-canvas" aria-label="星軌彈珠台遊戲畫面"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header id="hud" class="hud" data-active="false" aria-hidden="false">
+      <div class="hud__score">
+        <p class="hud__label">分數</p>
+        <p id="score" class="hud__value">0</p>
+        <p class="hud__best">最高 <span id="best-score">0</span></p>
+        <p id="combo" class="hud__combo" data-visible="false">連擊 <span id="combo-value">×0</span></p>
+      </div>
+
+      <div class="hud__shields">
+        <p class="hud__label">護盾</p>
+        <div id="shields" class="shields" role="img" aria-label="護盾 3 / 3">
+          <span class="shield"></span>
+          <span class="shield"></span>
+          <span class="shield"></span>
+        </div>
+      </div>
+
+      <div class="hud__bottom">
+        <p id="overdrive" class="overdrive" data-visible="false" data-state="off">超載 ×2</p>
+        <div id="resonance" class="resonance" aria-label="目前共鳴色">
+          <span class="resonance__label">共鳴</span>
+          <span class="resonance__item" data-color="0" data-active="true"><i></i></span>
+          <span class="resonance__item" data-color="1" data-active="false"><i></i></span>
+          <span class="resonance__item" data-color="2" data-active="false"><i></i></span>
+        </div>
+      </div>
+    </header>
+
+    <button id="mute-btn" class="mute-btn" type="button" aria-label="關閉音效" aria-pressed="false" data-muted="false">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9.5h3.2L12 6.3v11.4l-4.8-3.2H4z"></path>
+        <path class="wave" d="M15.4 9.1a4.4 4.4 0 0 1 0 5.8"></path>
+        <path class="wave" d="M18 6.7a8 8 0 0 1 0 10.6"></path>
+        <path class="slash" d="M15.8 9.2l5 5.6M20.8 9.2l-5 5.6"></path>
+      </svg>
+    </button>
+
+    <section id="menu-screen" class="screen screen--menu" data-visible="true" aria-hidden="false">
+      <div class="menu-copy">
+        <div class="menu-head">
+          <h1 class="wordmark"><span>星軌</span><span>彈珠台</span></h1>
+          <p class="wordmark__en">Orbit Pinball <span>Gravity Resonance</span></p>
+          <p class="menu-lede">抓住共振時機，把核心點亮。</p>
+        </div>
+
+        <div class="menu-actions">
+          <button id="start-btn" class="btn btn--primary" type="button">
+            <span class="btn__orbit" aria-hidden="true"></span>
+            <span>開始運行</span>
+          </button>
+          <p class="hint"><span class="key">空白鍵</span> 或點擊畫面</p>
+        </div>
+
+        <p class="menu-best">最高分 <span id="menu-best">0</span></p>
+        <ul class="rules">
+          <li>同色命中，連擊升調</li>
+          <li>亮起「接球」時再按一次</li>
+          <li>紅點與漏接會扣護盾</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="gameover-screen" class="screen screen--over" data-visible="false" aria-hidden="true">
+      <div class="over-panel" data-ui>
+        <h2 class="over-title">核心失穩</h2>
+        <p id="final-score" class="over-score">0</p>
+        <p class="over-label">本次分數</p>
+        <dl class="over-stats">
+          <div><dt>最高連擊</dt><dd id="final-combo">0</dd></div>
+          <div><dt>擊碎節點</dt><dd id="final-cleared">0</dd></div>
+          <div><dt>完美接球</dt><dd id="final-perfects">0</dd></div>
+        </dl>
+        <button id="restart-btn" class="btn btn--primary" type="button">重新點火</button>
+        <p class="hint"><span class="key">空白鍵</span> 亦可重新開始</p>
+      </div>
+    </section>
+
+    <section id="pause-screen" class="screen screen--pause" data-visible="false" aria-hidden="true">
+      <div class="pause-panel" data-ui>
+        <h2 class="pause-title">軌道暫停</h2>
+        <p class="pause-copy">核心仍在等待。</p>
+        <button id="resume-btn" class="btn btn--primary" type="button">繼續運行</button>
+      </div>
+    </section>
+
+    <noscript>
+      <p class="noscript">這個遊戲需要 JavaScript 才能運行。</p>
+    </noscript>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
